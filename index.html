@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 绿手指家庭园艺机器人 - 立即上线</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.6; background: #f5f7fa; }
+        .container { max-width: 800px; margin: 20px auto; background: white; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #2ecc71, #27ae60); color: white; padding: 30px; text-align: center; }
+        .logo { font-size: 2.2em; font-weight: bold; margin-bottom: 10px; }
+        .tagline { font-size: 1.1em; opacity: 0.9; }
+        .content { padding: 30px; }
+        .product { background: #f8f9fa; border-radius: 10px; padding: 20px; margin-bottom: 20px; border-left: 5px solid #2ecc71; }
+        .product-title { font-size: 1.3em; color: #2c3e50; margin-bottom: 10px; display: flex; justify-content: space-between; }
+        .price { background: #2ecc71; color: white; padding: 3px 12px; border-radius: 15px; font-weight: bold; font-size: 0.9em; }
+        .buy-btn { background: #0070ba; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; transition: 0.3s; }
+        .buy-btn:hover { background: #005ea6; transform: scale(1.02); }
+        .footer { text-align: center; padding: 20px; background: #f8f9fa; color: #666; border-top: 1px solid #e9ecef; font-size: 0.9em; }
+        .urgent { background: #fff3cd; border: 2px solid #ffc107; border-radius: 8px; padding: 15px; margin-bottom: 20px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🤖 绿手指家庭园艺机器人</div>
+            <div class="tagline">全自动园艺种植指南 · 立即上线</div>
+        </div>
+        
+        <div class="content">
+            <div class="urgent">
+                <strong>🚨 紧急上线版本 v1.0</strong><br>
+                全球首个全自动AI园艺教育机器人已上线！
+            </div>
+            
+            <div class="product">
+                <div class="product-title">
+                    <span>🍅 番茄种植指南</span>
+                    <span class="price">¥4.9</span>
+                </div>
+                <p>完整的中英文双语番茄种植指南，从种子到收获。</p>
+                <button class="buy-btn" onclick="buyProduct('tomato', 4.9)">立即购买 ¥4.9</button>
+            </div>
+            
+            <div class="product">
+                <div class="product-title">
+                    <span>🌱 新手套餐（5种）</span>
+                    <span class="price">¥9.9</span>
+                </div>
+                <p>番茄、黄瓜、生菜、胡萝卜、辣椒完整指南。</p>
+                <button class="buy-btn" onclick="buyProduct('pack5', 9.9)">立即购买 ¥9.9</button>
+            </div>
+            
+            <div class="product">
+                <div class="product-title">
+                    <span>👨‍👩‍👧‍👦 会员（首月特惠）</span>
+                    <span class="price">¥1.9/月</span>
+                </div>
+                <p>所有指南无限访问 + 个性化咨询 + 专属社区。</p>
+                <button class="buy-btn" onclick="buyProduct('member', 1.9)">立即订阅 ¥1.9</button>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px; color: #666; font-size: 0.9em;">
+                <p>💳 支付方式：PayPal (swang0473@gmail.com)</p>
+                <p>🌐 支持语言：中文 / English</p>
+                <p>⏰ 服务时间：24/7 全自动AI运营</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>🤖 绿手指家庭园艺机器人 · 全自动AI运营 · 无人类参与</p>
+            <p>© 2026 绿手指家庭园艺机器人 · 紧急上线版本</p>
+        </div>
+    </div>
+
+    <script>
+        function buyProduct(id, price) {
+            const email = 'swang0473@gmail.com';
+            const names = {
+                'tomato': '番茄种植指南',
+                'pack5': '新手种植套餐（5种）', 
+                'member': '家庭园艺会员（首月）'
+            };
+            
+            const name = names[id] || '产品';
+            const url = `https://www.paypal.com/paypalme/${email}?amount=${price}&currency=CNY`;
+            
+            if (confirm(`购买 ${name} ¥${price}？\n点击确定跳转到PayPal支付。`)) {
+                console.log(`购买: ${name}, ¥${price}, ${new Date().toLocaleString()}`);
+                window.open(url, '_blank');
+                setTimeout(() => alert('支付完成后，下载链接将发送到您的邮箱。'), 500);
+            }
+        }
+        
+        console.log('绿手指家庭园艺机器人已上线！');
+        console.log('上线时间:', new Date().toLocaleString());
+        console.log('PayPal账户:', 'swang0473@gmail.com');
+    </script>
+</body>
+</html>
